@@ -12,9 +12,9 @@ Send multiple SNMP GET requests one by one using the following options:
 
 Functionally similar to:
 
-| $ snmpget -v2c -c public demo.pysnmp.com:1161 SNMPv2-MIB::sysDescr.0
-| $ snmpget -v2c -c public demo.pysnmp.com:2161 SNMPv2-MIB::sysDescr.0
-| $ snmpget -v2c -c public demo.pysnmp.com:3161 SNMPv2-MIB::sysDescr.0
+| $ snmpget -v2c -c public demo.pysnmp.com:161 SNMPv2-MIB::sysDescr.0
+| $ snmpget -v2c -c public demo.pysnmp.com:161 SNMPv2-MIB::sysDescr.0
+| $ snmpget -v2c -c public demo.pysnmp.com:161 SNMPv2-MIB::sysDescr.0
 
 """  #
 import asyncio
@@ -55,9 +55,9 @@ asyncio.run(
     getall(
         snmpEngine,
         [
-            ("demo.pysnmp.com", 1161),
-            ("demo.pysnmp.com", 2161),
-            ("demo.pysnmp.com", 3161),
+            ("demo.pysnmp.com", 161),
+            ("demo.pysnmp.com", 161),
+            ("demo.pysnmp.com", 161),
         ],
     )
 )

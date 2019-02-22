@@ -16,7 +16,7 @@ __all__ = ["Udp6TransportTarget", "UdpTransportTarget"]
 
 
 class UdpTransportTarget(AbstractTransportTarget):
-    """Creates UDP/IPv4 configuration entry and initialize socket API if needed.
+    """Represent UDP/IPv6 transport endpoint.
 
     This object can be used for adding new entries to Local Configuration
     Datastore (LCD) managed by :py:class:`~pysnmp.hlapi.v3arch.asyncio.SnmpEngine`
@@ -26,17 +26,17 @@ class UdpTransportTarget(AbstractTransportTarget):
 
     Parameters
     ----------
-    transportAddr : tuple
+    transportAddr: tuple
         Indicates remote address in Python :py:mod:`socket` module format
         which is a tuple of FQDN, port where FQDN is a string representing
         either hostname or IPv4 address in quad-dotted form, port is an
         integer.
-    timeout : int
+    timeout: int
         Response timeout in seconds.
-    retries : int
+    retries: int
         Maximum number of request retries, 0 retries means just a single
         request.
-    tagList : str
+    tagList: str
         Arbitrary string that contains a list of tag values which are used
         to select target addresses for a particular operation
         (:RFC:`3413#section-4.1.4`).
@@ -47,7 +47,6 @@ class UdpTransportTarget(AbstractTransportTarget):
     >>> UdpTransportTarget(('demo.pysnmp.com', 161))
     UdpTransportTarget(('195.218.195.228', 161), timeout=1, retries=5, tagList='')
     >>>
-
     """
 
     TRANSPORT_DOMAIN: Tuple[int, ...] = udp.DOMAIN_NAME
@@ -76,7 +75,7 @@ class Udp6TransportTarget(AbstractTransportTarget):
     This object can be used by
     :py:class:`~pysnmp.hlapi.v3arch.asyncio.AsyncCommandGenerator` or
     :py:class:`~pysnmp.hlapi.v3arch.asyncio.AsyncNotificationOriginator`
-    and their derevatives for adding new entries to Local Configuration
+    and their derivatives for adding new entries to Local Configuration
     Datastore (LCD) managed by :py:class:`~pysnmp.hlapi.v3arch.asyncio.SnmpEngine`
     class instance.
 
@@ -90,12 +89,12 @@ class Udp6TransportTarget(AbstractTransportTarget):
         which is a tuple of FQDN, port where FQDN is a string representing
         either hostname or IPv6 address in one of three conventional forms
         (:RFC:`1924#section-3`), port is an integer.
-    timeout : int
+    timeout: int
         Response timeout in seconds.
-    retries : int
+    retries: int
         Maximum number of request retries, 0 retries means just a single
         request.
-    tagList : str
+    tagList: str
         Arbitrary string that contains a list of tag values which are used
         to select target addresses for a particular operation
         (:RFC:`3413#section-4.1.4`).
@@ -114,7 +113,6 @@ class Udp6TransportTarget(AbstractTransportTarget):
     >>> Udp6TransportTarget(('::', 161))
     Udp6TransportTarget(('::', 161), timeout=1, retries=5, tagList='')
     >>>
-
     """
 
     TRANSPORT_DOMAIN: Tuple[int, ...] = udp6.DOMAIN_NAME
