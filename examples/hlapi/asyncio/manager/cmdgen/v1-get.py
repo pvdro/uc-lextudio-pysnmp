@@ -16,20 +16,20 @@ Functionally similar to:
 
 """  #
 import asyncio
-from pysnmp.hlapi.asyncio import *
-
+from pysnmp.entity.engine import SnmpEngine
+from pysnmp.hlapi.asyncio import slim
+from pysnmp.smi.rfc1902 import ObjectIdentity
 
 async def run():
     snmpEngine = SnmpEngine()
-    get_result = await getCmd(
+    errorIndication, errorStatus, errorIndex, varBinds = await slim.get(
         snmpEngine,
-        CommunityData('public', mpModel=0),
-        UdpTransportTarget(('demo.pysnmp.com', 161)),
-        ContextData(),
-        ObjectType(ObjectIdentity("SNMPv2-MIB", "sysDescr", 0)),
+        'public',
+        'demo.pysnmp.com',
+        161,
+        ObjectIdentity("SNMPv2-MIB", "sysDescr", 0),
     )
 
-    errorIndication, errorStatus, errorIndex, varBinds = await get_result
     if errorIndication:
         print(errorIndication)
     elif errorStatus:
