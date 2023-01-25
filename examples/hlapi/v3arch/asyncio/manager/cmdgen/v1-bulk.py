@@ -12,18 +12,15 @@ Send SNMP GET request using the following options:
 
 Functionally similar to:
 
-| $ snmpbulkget -v1 -c public demo.pysnmp.com SNMPv2-MIB::sysDescr.0
+| $ snmpbulkget -v2c -c public demo.pysnmp.com SNMPv2-MIB::sysDescr.0
 
 """  #
 import asyncio
-from pysnmp.entity.engine import SnmpEngine
-from pysnmp.hlapi.v3arch.asyncio import slim
-from pysnmp.smi.rfc1902 import ObjectIdentity
+from pysnmp.hlapi.v3arch.asyncio import *
 
 async def run():
-    snmpEngine = SnmpEngine()
+    slim = Slim()
     errorIndication, errorStatus, errorIndex, varBinds = await slim.bulk(
-        snmpEngine,
         'public',
         'demo.pysnmp.com',
         161,
@@ -45,7 +42,7 @@ async def run():
         for varBind in varBinds:
             print(" = ".join([x.prettyPrint() for x in varBind]))
 
-    snmpEngine.transportDispatcher.closeDispatcher()
+    slim.close()
 
 
 asyncio.run(run())
