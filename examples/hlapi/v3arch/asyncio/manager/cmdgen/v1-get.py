@@ -21,20 +21,19 @@ from pysnmp.hlapi.v3arch.asyncio import *
 
 async def run():
     snmpEngine = SnmpEngine()
-    get_result = await getCmd(
+    errorIndication, errorStatus, errorIndex, varBinds = await slim.get(
         snmpEngine,
-        CommunityData('public', mpModel=0),
-        UdpTransportTarget(('localhost', 161)),
-        ContextData(),
-        ObjectType(ObjectIdentity('SNMPv2-MIB', 'sysDescr', 0))
+        'public',
+        'demo.pysnmp.com',
+        161,
+        ObjectIdentity("SNMPv2-MIB", "sysDescr", 0),
     )
 
-    errorIndication, errorStatus, errorIndex, varBinds = await get_result
     if errorIndication:
         print(errorIndication)
 
     elif errorStatus:
-        print('%s at %s' % (
+        print('{} at {}'.format(
             errorStatus.prettyPrint(),
             errorIndex and varBinds[int(errorIndex) - 1][0] or '?'
         )
